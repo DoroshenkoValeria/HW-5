@@ -1,0 +1,67 @@
+<% content_for :header do %>
+  <%= render "shared/header" %>
+<% end %>
+
+<% content_for :footer do %>
+  <%= render "shared/footer" %>
+<% end %>
+
+<section class="hero compact-hero">
+  <div class="hero-content">
+    <p class="hero-kicker">Блог для інженерів і продуктових команд</p>
+    <h1 class="hero-title">Статті Dark Tech</h1>
+    <p class="hero-subtitle">Практичні матеріали про Rails, frontend, DevOps, архітектуру та інструменти розробки.</p>
+
+    <%= form_with url: posts_path, method: :get, local: true, class: "hero-search" do |form| %>
+      <%= form.search_field :q, value: params[:q], class: "search-input", placeholder: "Пошук статей..." %>
+      <%= form.submit "Пошук", class: "search-btn" %>
+    <% end %>
+  </div>
+</section>
+
+<div class="blog-container">
+  <section class="recent-posts">
+    <div class="section-header">
+      <h2 class="section-title">Останні статті</h2>
+      <%= link_to "Створити статтю", new_post_path, class: "btn btn-primary" %>
+    </div>
+
+    <% if @posts.any? %>
+      <div class="posts-grid">
+        <%= render partial: "post_card", collection: @posts, as: :post %>
+      </div>
+    <% else %>
+      <div class="empty-state">
+        <h3>Статей поки немає</h3>
+        <p>Створіть першу публікацію або змініть параметри пошуку.</p>
+        <%= link_to "Нова стаття", new_post_path, class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </section>
+
+  <aside class="sidebar">
+    <div class="widget categories-widget">
+      <h3 class="widget-title">Категорії</h3>
+      <ul class="categories-list">
+        <li><%= link_to "Усі статті", posts_path, class: "category-link #{'active' if params[:category].blank?}" %></li>
+        <% @categories.each do |category| %>
+          <li>
+            <%= link_to posts_path(category: category.id), class: "category-link #{'active' if params[:category].to_s == category.id.to_s}" do %>
+              <span><%= category.name %></span>
+              <span class="count">(<%= category.posts_count %>)</span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+
+    <div class="widget newsletter-widget">
+      <h3 class="widget-title">Оновлення</h3>
+      <p class="widget-description">Отримуйте нові матеріали раз на тиждень без зайвого шуму.</p>
+      <form class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="email@example.com" required>
+        <button type="submit" class="newsletter-btn">Підписатися</button>
+      </form>
+    </div>
+  </aside>
+</div>

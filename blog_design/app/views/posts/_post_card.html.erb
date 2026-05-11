@@ -1,0 +1,25 @@
+<article class="post-card">
+  <%= link_to post_path(post), class: "post-image", aria: { label: post.title } do %>
+    <% if post.featured_image_url.present? %>
+      <%= image_tag post.featured_image_url, alt: post.title, class: "post-thumb" %>
+    <% else %>
+      <div class="placeholder-img"><%= post.category&.name || "Стаття" %></div>
+    <% end %>
+    <span class="post-category"><%= post.category&.name || "Без категорії" %></span>
+  <% end %>
+
+  <div class="post-content">
+    <h3 class="post-title"><%= link_to post.title, post_path(post) %></h3>
+    <p class="post-excerpt"><%= truncate(post.excerpt.presence || post.content.to_s, length: 150) %></p>
+
+    <div class="post-meta">
+      <span><%= post.author&.name || "Редакція" %></span>
+      <span><%= l(post.published_at || post.created_at, format: :short) %></span>
+    </div>
+
+    <div class="post-stats">
+      <span><%= post.likes_count %> вподобань</span>
+      <span><%= post.comments_count %> коментарів</span>
+    </div>
+  </div>
+</article>

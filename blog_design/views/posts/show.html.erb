@@ -1,0 +1,720 @@
+<div class="post-show-container">
+  <!-- Post Header -->
+  <header class="post-header">
+    <div class="post-header-content">
+      <div class="breadcrumb">
+        <%= link_to "Блог", posts_path %> / 
+        <%= link_to @post.category.name, posts_path(category: @post.category.slug) %> / 
+        <span><%= @post.title %></span>
+      </div>
+
+      <h1 class="post-title"><%= @post.title %></h1>
+
+      <div class="post-meta-info">
+        <div class="post-meta-left">
+          <span class="post-author">
+            👤 <%= @post.author&.name || "Невідомий автор" %>
+          </span>
+          <span class="post-date">
+            📅 <%= l(@post.published_at, format: :long) %>
+          </span>
+          <span class="post-reading-time">
+            ⏱️ <%= @post.reading_time %>
+          </span>
+        </div>
+        <div class="post-meta-right">
+          <span class="post-category-badge"><%= @post.category.name %></span>
+          <span class="post-views">👁️ <%= @post.view_count %> переглядів</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Image -->
+    <% if @post.featured_image_url.present? %>
+      <div class="post-featured-image">
+        <%= image_tag @post.featured_image_url, alt: @post.title, class: "featured-img" %>
+      </div>
+    <% else %>
+      <div class="post-featured-image-placeholder">
+        <div class="placeholder-content">📰 Зображення статті</div>
+      </div>
+    <% end %>
+  </header>
+
+  <div class="post-body">
+    <main class="post-content">
+      <!-- Post Content -->
+      <div class="post-article">
+        <%= simple_format(@post.content) %>
+      </div>
+
+      <!-- Share Section -->
+      <div class="post-share-section">
+        <h3>Поділитися:</h3>
+        <div class="share-buttons">
+          <a href="https://twitter.com/intent/tweet?text=<%= @post.title %>" class="share-btn twitter" title="Поділитися в Twitter">
+            <span>𝕏</span>
+          </a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=<%= request.url %>" class="share-btn facebook" title="Поділитися на Facebook">
+            <span>f</span>
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=<%= request.url %>" class="share-btn linkedin" title="Поділитися на LinkedIn">
+            <span>in</span>
+          </a>
+          <a href="mailto:?subject=<%= @post.title %>&body=<%= request.url %>" class="share-btn email" title="Відправити на email">
+            <span>✉️</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tags -->
+      <% if @post.tags.any? %>
+        <div class="post-tags-section">
+          <h3>Теги:</h3>
+          <div class="post-tags">
+            <% @post.tags.each do |tag| %>
+              <%= link_to tag.name, posts_path(tag: tag.slug), class: "post-tag" %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Post Actions -->
+      <div class="post-actions">
+        <div class="post-stats">
+          <button class="like-btn" data-post-id="<%= @post.id %>">
+            ❤️ <%= @post.likes_count %> Лайки
+          </button>
+          <button class="comment-btn" data-post-id="<%= @post.id %>">
+            💬 <%= @post.comments_count %> Коментарії
+          </button>
+        </div>
+
+        <% if user_signed_in? && current_user.admin? %>
+          <div class="admin-actions">
+            <%= link_to "✏️ Редагувати", edit_post_path(@post), class: "btn btn-edit" %>
+            <%= link_to "🗑️ Видалити", post_path(@post), method: :delete, 
+                data: { confirm: "Ви впевнені?" }, class: "btn btn-delete" %>
+          </div>
+        <% end %>
+      </div>
+    </main>
+
+    <!-- Sidebar -->
+    <aside class="post-sidebar">
+      <!-- About Author -->
+      <div class="sidebar-widget author-widget">
+        <h3>Про Автора</h3>
+        <div class="author-card">
+          <div class="author-avatar">👤</div>
+          <h4><%= @post.author&.name || "Невідомий" %></h4>
+          <p class="author-bio">
+            <%= @post.author&.bio || "Автор цікавих статей про розробку та технології" %>
+          </p>
+          <a href="<%= @post.author&.website %>" class="author-website">Вебсайт автора →</a>
+        </div>
+      </div>
+
+      <!-- Share Widget -->
+      <div class="sidebar-widget share-widget">
+        <h3>Поділитися</h3>
+        <div class="share-icons">
+          <a href="#" class="share-icon twitter" title="Twitter">𝕏</a>
+          <a href="#" class="share-icon facebook" title="Facebook">f</a>
+          <a href="#" class="share-icon linkedin" title="LinkedIn">in</a>
+        </div>
+      </div>
+
+      <!-- Related Posts -->
+      <% if @related_posts.any? %>
+        <div class="sidebar-widget related-widget">
+          <h3>Пов'язані Статті</h3>
+          <ul class="related-posts-list">
+            <% @related_posts.each do |post| %>
+              <li>
+                <%= link_to post.title, post_path(post), class: "related-post-link" %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <!-- Newsletter Subscription -->
+      <div class="sidebar-widget newsletter-widget">
+        <h3>Новини по Email</h3>
+        <p>Отримуйте нові статті прямо в ваш email</p>
+        <form class="newsletter-form">
+          <input type="email" placeholder="ваш@email.com" required>
+          <button type="submit">Підписатися</button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Comments Section -->
+  <% if @comments.any? %>
+    <section class="post-comments">
+      <h2>Коментарі (<%= @comments.count %>)</h2>
+      <div class="comments-list">
+        <% @comments.each do |comment| %>
+          <div class="comment-item">
+            <div class="comment-avatar">👤</div>
+            <div class="comment-content">
+              <h4><%= comment.author_name %></h4>
+              <span class="comment-date"><%= time_ago_in_words(comment.created_at) %> тому</span>
+              <p><%= comment.content %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <!-- Comments Form -->
+  <section class="post-comment-form">
+    <h2>Залишити Коментар</h2>
+    <%= form_with(model: [@post, Comment.new], local: true) do |form| %>
+      <div class="form-group">
+        <%= form.text_field :author_name, placeholder: "Ваше ім'я", class: "form-input" %>
+      </div>
+      <div class="form-group">
+        <%= form.email_field :author_email, placeholder: "Ваш email", class: "form-input" %>
+      </div>
+      <div class="form-group">
+        <%= form.text_area :content, placeholder: "Ваш коментар...", class: "form-textarea", rows: 5 %>
+      </div>
+      <div class="form-group">
+        <%= form.submit "Відправити Коментар", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </section>
+
+  <!-- Navigation -->
+  <nav class="post-navigation">
+    <% if @post.previous_post %>
+      <div class="nav-item prev">
+        <span>← Попередня стаття</span>
+        <%= link_to @post.previous_post.title, post_path(@post.previous_post) %>
+      </div>
+    <% end %>
+    <div class="nav-item center">
+      <%= link_to "← До всіх статей", posts_path, class: "back-to-posts" %>
+    </div>
+    <% if @post.next_post %>
+      <div class="nav-item next">
+        <span>Наступна стаття →</span>
+        <%= link_to @post.next_post.title, post_path(@post.next_post) %>
+      </div>
+    <% end %>
+  </nav>
+</div>
+
+<style>
+  .post-show-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .post-header {
+    margin-bottom: 3rem;
+  }
+
+  .breadcrumb {
+    color: var(--text-secondary, #8b949e);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .breadcrumb a {
+    color: var(--accent-color, #58a6ff);
+    text-decoration: none;
+  }
+
+  .post-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .post-meta-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--secondary-bg, #161b22);
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #30363d);
+    margin-bottom: 2rem;
+  }
+
+  .post-meta-left, .post-meta-right {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary, #8b949e);
+  }
+
+  .post-category-badge {
+    display: inline-block;
+    background-color: var(--accent-color, #58a6ff);
+    color: var(--primary-bg, #0d1117);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .post-featured-image {
+    width: 100%;
+    height: 400px;
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .featured-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .post-featured-image-placeholder {
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(135deg, var(--tertiary-bg, #21262d) 0%, var(--quaternary-bg, #30363d) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color, #30363d);
+  }
+
+  .placeholder-content {
+    font-size: 2rem;
+    color: var(--text-secondary, #8b949e);
+  }
+
+  .post-body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 3rem;
+  }
+
+  .post-article {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: var(--text-primary, #e6edf3);
+  }
+
+  .post-article p {
+    margin-bottom: 1.5rem;
+  }
+
+  .post-article h2, .post-article h3 {
+    margin: 2rem 0 1rem;
+    color: var(--accent-color, #58a6ff);
+  }
+
+  .post-article code {
+    background-color: var(--tertiary-bg, #21262d);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+  }
+
+  .post-share-section {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background-color: var(--secondary-bg, #161b22);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color, #58a6ff);
+  }
+
+  .share-buttons {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  .share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--tertiary-bg, #21262d);
+    border: 1px solid var(--border-color, #30363d);
+    border-radius: 6px;
+    color: var(--text-primary, #e6edf3);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .share-btn:hover {
+    background-color: var(--accent-color, #58a6ff);
+    color: var(--primary-bg, #0d1117);
+    border-color: var(--accent-color, #58a6ff);
+  }
+
+  .post-tags-section {
+    margin: 2rem 0;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color, #30363d);
+  }
+
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .post-tag {
+    display: inline-block;
+    background-color: var(--tertiary-bg, #21262d);
+    color: var(--text-primary, #e6edf3);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color, #30363d);
+  }
+
+  .post-tag:hover {
+    background-color: var(--accent-color, #58a6ff);
+    color: var(--primary-bg, #0d1117);
+    border-color: var(--accent-color, #58a6ff);
+  }
+
+  .post-actions {
+    margin: 2rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background-color: var(--secondary-bg, #161b22);
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #30363d);
+  }
+
+  .post-stats {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .like-btn, .comment-btn {
+    background-color: var(--tertiary-bg, #21262d);
+    border: 1px solid var(--border-color, #30363d);
+    color: var(--text-primary, #e6edf3);
+    padding: 0.7rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+  }
+
+  .like-btn:hover, .comment-btn:hover {
+    background-color: var(--accent-color, #58a6ff);
+    color: var(--primary-bg, #0d1117);
+    border-color: var(--accent-color, #58a6ff);
+  }
+
+  .admin-actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .btn {
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .btn-edit {
+    background-color: var(--success-color, #3fb950);
+    color: white;
+  }
+
+  .btn-delete {
+    background-color: var(--danger-color, #f85149);
+    color: white;
+  }
+
+  /* Sidebar */
+  .post-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sidebar-widget {
+    background-color: var(--secondary-bg, #161b22);
+    border: 1px solid var(--border-color, #30363d);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  .sidebar-widget h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border-color, #30363d);
+  }
+
+  .author-card {
+    text-align: center;
+  }
+
+  .author-avatar {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .author-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .author-bio {
+    font-size: 0.9rem;
+    color: var(--text-secondary, #8b949e);
+    margin-bottom: 1rem;
+  }
+
+  .author-website {
+    color: var(--accent-color, #58a6ff);
+    text-decoration: none;
+  }
+
+  .share-icons {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+
+  .share-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--tertiary-bg, #21262d);
+    border-radius: 50%;
+    text-decoration: none;
+    color: var(--text-primary, #e6edf3);
+    transition: all 0.3s ease;
+  }
+
+  .share-icon:hover {
+    background-color: var(--accent-color, #58a6ff);
+    color: var(--primary-bg, #0d1117);
+  }
+
+  .related-posts-list {
+    list-style: none;
+  }
+
+  .related-post-link {
+    display: block;
+    color: var(--accent-color, #58a6ff);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color, #30363d);
+    transition: all 0.3s ease;
+  }
+
+  .related-post-link:hover {
+    padding-left: 0.5rem;
+    color: var(--accent-hover, #79c0ff);
+  }
+
+  .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .newsletter-form input {
+    padding: 0.7rem;
+    border: 1px solid var(--border-color, #30363d);
+    background-color: var(--tertiary-bg, #21262d);
+    color: var(--text-primary, #e6edf3);
+    border-radius: 4px;
+  }
+
+  .newsletter-form button {
+    padding: 0.7rem;
+    background-color: var(--accent-color, #58a6ff);
+    color: var(--primary-bg, #0d1117);
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Comments */
+  .post-comments {
+    margin: 3rem 0;
+    padding: 2rem;
+    background-color: var(--secondary-bg, #161b22);
+    border-radius: 8px;
+  }
+
+  .comments-list {
+    margin-top: 1.5rem;
+  }
+
+  .comment-item {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color, #30363d);
+  }
+
+  .comment-avatar {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .comment-content h4 {
+    margin-bottom: 0.3rem;
+  }
+
+  .comment-date {
+    color: var(--text-secondary, #8b949e);
+    font-size: 0.85rem;
+  }
+
+  .comment-content p {
+    margin-top: 0.5rem;
+  }
+
+  /* Comment Form */
+  .post-comment-form {
+    margin: 2rem 0;
+    padding: 2rem;
+    background-color: var(--secondary-bg, #161b22);
+    border-radius: 8px;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color, #30363d);
+    background-color: var(--tertiary-bg, #21262d);
+    color: var(--text-primary, #e6edf3);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+
+  .form-textarea {
+    resize: vertical;
+  }
+
+  .btn-primary {
+    background-color: var(--accent-color, #58a6ff);
+    color: var(--primary-bg, #0d1117);
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-hover, #79c0ff);
+  }
+
+  /* Navigation */
+  .post-navigation {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+
+  .nav-item {
+    padding: 1.5rem;
+    background-color: var(--secondary-bg, #161b22);
+    border: 1px solid var(--border-color, #30363d);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-item:hover {
+    border-color: var(--accent-color, #58a6ff);
+  }
+
+  .nav-item.center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-item span {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-secondary, #8b949e);
+    margin-bottom: 0.5rem;
+  }
+
+  .nav-item a {
+    color: var(--accent-color, #58a6ff);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+
+  .nav-item a:hover {
+    color: var(--accent-hover, #79c0ff);
+  }
+
+  .back-to-posts {
+    font-size: 0.95rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .post-body {
+      grid-template-columns: 1fr;
+    }
+
+    .post-title {
+      font-size: 1.8rem;
+    }
+
+    .post-meta-info {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .post-featured-image {
+      height: 250px;
+    }
+
+    .post-navigation {
+      grid-template-columns: 1fr;
+    }
+
+    .nav-item.prev, .nav-item.next {
+      grid-column: span 1;
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="header-container">
+    <%= link_to root_path, class: "logo", aria: { label: "Dark Tech" } do %>
+      <span class="logo-mark">DT</span>
+      <span>Dark Tech</span>
+    <% end %>
+
+    <nav class="nav" aria-label="Головна навігація">
+      <%= link_to "Головна", root_path, class: "nav-link" %>
+      <%= link_to "Статті", posts_path, class: "nav-link" %>
+      <%= link_to "Категорії", categories_path, class: "nav-link" %>
+      <%= link_to "Про блог", about_path, class: "nav-link" %>
+      <%= link_to "Контакти", contact_path, class: "nav-link" %>
+    </nav>
+
+    <div class="header-actions">
+      <%= link_to "Нова стаття", new_post_path, class: "header-cta" %>
+      <button class="theme-toggle" type="button" title="Перемкнути тему" aria-label="Перемкнути тему">Світла</button>
+    </div>
+  </div>
+</header>

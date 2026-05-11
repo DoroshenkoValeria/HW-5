@@ -1,0 +1,29 @@
+<% content_for :header do %>
+  <%= render "shared/header" %>
+<% end %>
+
+<% content_for :footer do %>
+  <%= render "shared/footer" %>
+<% end %>
+
+<section class="post-form-container">
+  <header class="form-header">
+    <p class="hero-kicker">Навігація</p>
+    <h1>Категорії</h1>
+    <p>Огляд усіх тематичних розділів блогу.</p>
+  </header>
+
+  <div class="posts-grid">
+    <% @categories.each do |category| %>
+      <article class="post-card">
+        <div class="post-content">
+          <h2 class="post-title"><%= link_to category.name, category_path(category) %></h2>
+          <p class="post-excerpt"><%= category.description.presence || "Добірка статей у цій категорії." %></p>
+          <div class="post-stats">
+            <span><%= category.posts_count %> статей</span>
+          </div>
+        </div>
+      </article>
+    <% end %>
+  </div>
+</section>

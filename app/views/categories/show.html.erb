@@ -1,0 +1,26 @@
+<% content_for :header do %>
+  <%= render "shared/header" %>
+<% end %>
+
+<% content_for :footer do %>
+  <%= render "shared/footer" %>
+<% end %>
+
+<section class="post-form-container">
+  <header class="form-header">
+    <p class="hero-kicker">Категорія</p>
+    <h1><%= @category.name %></h1>
+    <p><%= @category.description.presence || "Статті, пов'язані з цією темою." %></p>
+  </header>
+
+  <% if @posts.any? %>
+    <div class="posts-grid">
+      <%= render partial: "posts/post_card", collection: @posts, as: :post %>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <h3>У цій категорії поки немає статей</h3>
+      <p>Поверніться трохи пізніше або створіть першу публікацію.</p>
+    </div>
+  <% end %>
+</section>

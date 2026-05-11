@@ -1,0 +1,53 @@
+<% content_for :header do %>
+  <%= render "shared/header" %>
+<% end %>
+
+<% content_for :footer do %>
+  <%= render "shared/footer" %>
+<% end %>
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-kicker">AI-згенерований дизайн блогу</p>
+    <h1 class="hero-title">Dark Tech Insights</h1>
+    <p class="hero-subtitle">Найсвіжіші технологічні статті, практичні розбори та ідеї для розробників.</p>
+    <%= link_to "Перейти до статей", posts_path, class: "btn btn-primary btn-lg" %>
+  </div>
+</section>
+
+<% if @featured_post.present? %>
+  <section class="featured-section">
+    <article class="featured-post">
+      <%= link_to post_path(@featured_post), class: "featured-image" do %>
+        <% if @featured_post.featured_image_url.present? %>
+          <%= image_tag @featured_post.featured_image_url, alt: @featured_post.title, class: "featured-img" %>
+        <% else %>
+          <div class="placeholder-img">Головна стаття</div>
+        <% end %>
+      <% end %>
+      <div class="featured-content">
+        <div class="featured-meta">
+          <span class="featured-category"><%= @featured_post.category&.name || "Стаття" %></span>
+          <span class="featured-date"><%= l(@featured_post.published_at || @featured_post.created_at, format: :long) %></span>
+        </div>
+        <h2 class="featured-title"><%= link_to @featured_post.title, post_path(@featured_post) %></h2>
+        <p class="featured-description"><%= truncate(@featured_post.excerpt.presence || @featured_post.content.to_s, length: 240) %></p>
+        <div class="featured-footer">
+          <span class="read-time"><%= @featured_post.reading_time %></span>
+          <%= link_to "Читати далі", post_path(@featured_post), class: "read-more" %>
+        </div>
+      </div>
+    </article>
+  </section>
+<% end %>
+
+<section class="blog-container single-column">
+  <div class="section-header">
+    <h2 class="section-title">Останні статті</h2>
+    <%= link_to "Усі статті", posts_path, class: "btn btn-secondary" %>
+  </div>
+
+  <div class="posts-grid">
+    <%= render partial: "posts/post_card", collection: @posts, as: :post %>
+  </div>
+</section>

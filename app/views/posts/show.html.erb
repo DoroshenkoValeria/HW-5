@@ -1,0 +1,151 @@
+<% content_for :header do %>
+  <%= render "shared/header" %>
+<% end %>
+
+<% content_for :footer do %>
+  <%= render "shared/footer" %>
+<% end %>
+
+<article class="post-show-container">
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="Хлібні крихти">
+      <%= link_to "Статті", posts_path %>
+      <span>/</span>
+      <% if @post.category.present? %>
+        <%= link_to @post.category.name, posts_path(category: @post.category_id) %>
+        <span>/</span>
+      <% end %>
+      <span><%= @post.title %></span>
+    </nav>
+
+    <h1 class="post-show-title"><%= @post.title %></h1>
+
+    <div class="post-meta-info">
+      <span>Автор: <%= @post.author&.name || "Редакція" %></span>
+      <span>Опубліковано: <%= l(@post.published_at || @post.created_at, format: :long) %></span>
+      <span><%= @post.reading_time %></span>
+      <span><%= @post.view_count %> переглядів</span>
+    </div>
+
+    <% if @post.featured_image_url.present? %>
+      <div class="post-featured-image">
+        <%= image_tag @post.featured_image_url, alt: @post.title, class: "featured-img" %>
+      </div>
+    <% else %>
+      <div class="post-featured-image-placeholder">
+        <span><%= @post.category&.name || "Dark Tech" %></span>
+      </div>
+    <% end %>
+  </header>
+
+  <div class="post-body">
+    <main class="post-content-readable">
+      <div class="post-article">
+        <%= simple_format(@post.content) %>
+      </div>
+
+      <% if @post.tags.any? %>
+        <section class="post-tags-section">
+          <h2>Теги</h2>
+          <div class="post-tags">
+            <% @post.tags.each do |tag| %>
+              <%= link_to tag.name, posts_path(tag: tag.slug), class: "post-tag" %>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+
+      <section class="post-actions">
+        <div class="post-stats">
+          <span><%= @post.likes_count %> вподобань</span>
+          <span><%= @post.comments_count %> коментарів</span>
+        </div>
+        <% can_manage_post = !respond_to?(:current_user) || current_user == @post.author || current_user&.admin? %>
+        <% if can_manage_post %>
+          <div class="admin-actions">
+            <%= link_to "Редагувати", edit_post_path(@post), class: "btn btn-edit" %>
+            <%= link_to "Видалити", post_path(@post), method: :delete, data: { confirm: "Ви впевнені?" }, class: "btn btn-delete" %>
+          </div>
+        <% end %>
+      </section>
+
+      <section class="post-comments">
+        <h2>Коментарі (<%= @comments.count %>)</h2>
+        <% if @comments.any? %>
+          <div class="comments-list">
+            <% @comments.each do |comment| %>
+              <div class="comment-item">
+                <div class="comment-avatar"><%= comment.author_name.to_s.first&.upcase || "?" %></div>
+                <div class="comment-content">
+                  <h3><%= comment.author_name %></h3>
+                  <span class="comment-date"><%= time_ago_in_words(comment.created_at) %> тому</span>
+                  <p><%= comment.content %></p>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="muted">Будьте першим, хто залишить коментар.</p>
+        <% end %>
+      </section>
+
+      <section class="post-comment-form">
+        <h2>Залишити коментар</h2>
+        <%= form_with(model: [@post, Comment.new], local: true) do |form| %>
+          <div class="form-grid">
+            <div class="form-group">
+              <%= form.text_field :author_name, placeholder: "Ваше ім'я", class: "form-input" %>
+            </div>
+            <div class="form-group">
+              <%= form.email_field :author_email, placeholder: "email@example.com", class: "form-input" %>
+            </div>
+          </div>
+          <div class="form-group">
+            <%= form.text_area :content, placeholder: "Ваш коментар...", class: "form-textarea", rows: 5 %>
+          </div>
+          <%= form.submit "Надіслати коментар", class: "btn btn-primary" %>
+        <% end %>
+      </section>
+    </main>
+
+    <aside class="post-sidebar">
+      <div class="sidebar-widget author-widget">
+        <h3>Про автора</h3>
+        <div class="author-card">
+          <div class="author-avatar"><%= (@post.author&.name || "Редакція").first.upcase %></div>
+          <h4><%= @post.author&.name || "Редакція" %></h4>
+          <p><%= (@post.author.respond_to?(:bio) && @post.author.bio.present?) ? @post.author.bio : "Автор матеріалів про розробку, інженерію та практичні рішення для команд." %></p>
+        </div>
+      </div>
+
+      <% if @related_posts.any? %>
+        <div class="sidebar-widget related-widget">
+          <h3>Схожі статті</h3>
+          <ul class="related-posts-list">
+            <% @related_posts.each do |post| %>
+              <li><%= link_to post.title, post_path(post), class: "related-post-link" %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+    </aside>
+  </div>
+
+  <nav class="post-navigation" aria-label="Навігація між статтями">
+    <div class="nav-item prev">
+      <% if @post.previous_post %>
+        <span>Попередня стаття</span>
+        <%= link_to @post.previous_post.title, post_path(@post.previous_post) %>
+      <% end %>
+    </div>
+    <div class="nav-item center">
+      <%= link_to "До всіх статей", posts_path, class: "back-to-posts" %>
+    </div>
+    <div class="nav-item next">
+      <% if @post.next_post %>
+        <span>Наступна стаття</span>
+        <%= link_to @post.next_post.title, post_path(@post.next_post) %>
+      <% end %>
+    </div>
+  </nav>
+</article>

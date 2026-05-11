@@ -1,0 +1,23 @@
+<% content_for :header do %>
+  <%= render "shared/header" %>
+<% end %>
+
+<% content_for :footer do %>
+  <%= render "shared/footer" %>
+<% end %>
+
+<div class="post-form-container">
+  <header class="form-header">
+    <p class="hero-kicker">Редагування</p>
+    <h1>Оновити статтю</h1>
+    <p><%= @post.title %></p>
+  </header>
+
+  <%= render "form", post: @post, submit_text: "Зберегти зміни" %>
+
+  <section class="danger-section">
+    <h2>Видалити статтю</h2>
+    <p>Ця дія прибере статтю разом із пов'язаними коментарями та вподобаннями.</p>
+    <%= link_to "Видалити статтю", post_path(@post), method: :delete, data: { confirm: "Ви впевнені? Цю дію не можна скасувати." }, class: "btn btn-danger" %>
+  </section>
+</div>

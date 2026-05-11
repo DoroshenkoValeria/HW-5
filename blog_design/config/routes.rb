@@ -1,20 +1,17 @@
-# config/routes.rb
-# Rails Blog Routes Configuration
-
 Rails.application.routes.draw do
-  # Root route - blog homepage
-  root 'pages#home'
+  root "pages#home"
 
-  # Blog pages
-  get 'home', to: 'pages#home'
-  get 'posts', to: 'posts#index'
-  get 'posts/:id', to: 'posts#show'
-  get 'categories', to: 'categories#index'
-  get 'categories/:slug', to: 'categories#show'
-  get 'about', to: 'pages#about'
-  get 'contact', to: 'pages#contact'
+  get "home", to: "pages#home"
+  get "about", to: "pages#about"
+  get "contact", to: "pages#contact"
 
-  # API routes for future enhancements
+  resources :categories, only: [:index, :show]
+
+  resources :posts do
+    resources :comments, only: [:create, :destroy]
+    resources :likes, only: [:create, :destroy]
+  end
+
   namespace :api do
     namespace :v1 do
       resources :posts, only: [:index, :show]

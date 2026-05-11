@@ -1,0 +1,17 @@
+<% content_for :header do %>
+  <%= render "shared/header" %>
+<% end %>
+
+<% content_for :footer do %>
+  <%= render "shared/footer" %>
+<% end %>
+
+<div class="post-form-container">
+  <header class="form-header">
+    <p class="hero-kicker">Нова публікація</p>
+    <h1>Створити статтю</h1>
+    <p>Оформіть матеріал у стилі Dark Tech і підготуйте його до публікації.</p>
+  </header>
+
+  <%= render "form", post: @post, submit_text: "Створити статтю" %>
+</div>

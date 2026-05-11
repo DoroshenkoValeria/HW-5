@@ -1,0 +1,41 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <section class="footer-section">
+        <h4>Dark Tech</h4>
+        <p>Блог про веб-розробку, Rails, інженерію продуктів і сучасні практики командної роботи.</p>
+      </section>
+
+      <section class="footer-section">
+        <h4>Навігація</h4>
+        <ul>
+          <li><%= link_to "Головна", root_path %></li>
+          <li><%= link_to "Статті", posts_path %></li>
+          <li><%= link_to "Категорії", categories_path %></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h4>Теми</h4>
+        <ul>
+          <li><%= link_to "Ruby on Rails", posts_path(q: "Rails") %></li>
+          <li><%= link_to "Frontend", posts_path(q: "Frontend") %></li>
+          <li><%= link_to "DevOps", posts_path(q: "DevOps") %></li>
+        </ul>
+      </section>
+
+      <section class="footer-section">
+        <h4>Спільнота</h4>
+        <ul>
+          <li><a href="#">Newsletter</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; <%= Time.current.year %> Dark Tech Blog. Усі права захищені.</p>
+    </div>
+  </div>
+</footer>

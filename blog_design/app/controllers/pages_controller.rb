@@ -1,13 +1,9 @@
-# app/controllers/pages_controller.rb
-# Handles static and dynamic pages
-
 class PagesController < ApplicationController
   def home
     @posts = Post.published.limit(6)
     @featured_post = Post.published.first
-    @categories = Category.all.limit(4)
-    
-    render :home
+    @categories = Category.order(:name).limit(4)
+    @page_title = "Dark Tech Blog"
   end
 
   def about
@@ -18,9 +14,8 @@ class PagesController < ApplicationController
   def contact
     @page_title = "Контакти"
     if request.post?
-      # Handle contact form submission
       ContactMailer.contact_email(contact_params).deliver_later
-      redirect_to root_path, notice: 'Ваше повідомлення відправлено!'
+      redirect_to root_path, notice: "Ваше повідомлення відправлено."
     end
     render :contact
   end

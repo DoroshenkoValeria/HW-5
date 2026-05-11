@@ -1,0 +1,87 @@
+<%= form_with(model: post, local: true, class: "post-form") do |form| %>
+  <% if post.errors.any? %>
+    <div class="alert alert-danger">
+      <h2>Перевірте поля форми</h2>
+      <ul>
+        <% post.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <section class="form-section">
+    <h2 class="section-title">Основна інформація</h2>
+
+    <div class="form-group">
+      <%= form.label :title, "Заголовок статті", class: "form-label" %>
+      <%= form.text_field :title, placeholder: "Наприклад: Як ми прискорили Rails-додаток", class: "form-input form-lg", required: true %>
+      <small class="form-hint">Короткий, конкретний заголовок краще працює в списку статей.</small>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :excerpt, "Короткий опис", class: "form-label" %>
+      <%= form.text_area :excerpt, placeholder: "Два-три речення, що пояснюють цінність статті.", class: "form-textarea", rows: 3, required: true %>
+      <small class="form-hint">Опис показується на головній сторінці та в картках постів.</small>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <%= form.label :category_id, "Категорія", class: "form-label" %>
+        <%= form.collection_select :category_id, Category.order(:name), :id, :name, { prompt: "Оберіть категорію" }, class: "form-select", required: true %>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :featured_image_url, "URL головного зображення", class: "form-label" %>
+        <%= form.url_field :featured_image_url, placeholder: "https://example.com/image.jpg", class: "form-input" %>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2 class="section-title">Контент статті</h2>
+
+    <div class="form-group">
+      <%= form.label :content, "Текст", class: "form-label" %>
+      <%= form.text_area :content, placeholder: "Напишіть основний текст статті...", class: "form-textarea content-textarea", rows: 16, required: true %>
+      <small class="form-hint">Можна використовувати абзаци, списки, заголовки та фрагменти коду.</small>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2 class="section-title">Публікація</h2>
+
+    <div class="form-grid">
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <%= form.check_box :published %>
+          <span>Опублікувати статтю</span>
+        </label>
+        <small class="form-hint">Якщо прапорець знято, стаття залишиться чернеткою.</small>
+      </div>
+
+      <div class="form-group">
+        <%= form.label :published_at, "Дата публікації", class: "form-label" %>
+        <div class="datetime-selects">
+          <%= form.datetime_select :published_at %>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <% if post.persisted? %>
+    <section class="form-section">
+      <h2 class="section-title">Поточний стан</h2>
+      <div class="metadata-section">
+        <p>Створено: <%= l(post.created_at, format: :long) %></p>
+        <p>Оновлено: <%= l(post.updated_at, format: :long) %></p>
+        <p>Переглядів: <%= post.view_count || 0 %></p>
+      </div>
+    </section>
+  <% end %>
+
+  <div class="form-actions">
+    <%= form.submit submit_text, class: "btn btn-primary btn-lg" %>
+    <%= link_to "Скасувати", post.persisted? ? post_path(post) : posts_path, class: "btn btn-secondary btn-lg" %>
+  </div>
+<% end %>

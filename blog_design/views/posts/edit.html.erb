@@ -1,0 +1,611 @@
+<div class="post-form-container">
+  <header class="form-header">
+    <h1>✏️ Редагування Статті</h1>
+    <p>Оновіть вашу статтю "<%= @post.title %>"</p>
+  </header>
+
+  <%= form_with(model: @post, local: true, class: "post-form") do |form| %>
+    <% if @post.errors.any? %>
+      <div class="alert alert-danger">
+        <h2><%= pluralize(@post.errors.count, "помилка") %>:</h2>
+        <ul>
+          <% @post.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <!-- Basic Information -->
+    <section class="form-section">
+      <h2 class="section-title">📄 Основна Інформація</h2>
+
+      <div class="form-group">
+        <label class="form-label">Заголовок Статті *</label>
+        <%= form.text_field :title, 
+            placeholder: "Введіть привабливий заголовок...", 
+            class: "form-input form-lg",
+            required: true %>
+        <small class="form-hint">Заголовок повинен бути інформативним та привабливим для читачів</small>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Короткий опис (Excerpt) *</label>
+        <%= form.text_area :excerpt, 
+            placeholder: "2-3 речення, що описують основну ідею статті...", 
+            class: "form-textarea",
+            rows: 3,
+            required: true %>
+        <small class="form-hint">Цей текст буде показуватися в списку статей</small>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Категорія *</label>
+        <%= form.collection_select :category_id, 
+            Category.all, 
+            :id, 
+            :name,
+            class: "form-select",
+            required: true %>
+        <small class="form-hint">Оберіть категорію, до якої належить ваша стаття</small>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Назва автора</label>
+        <%= form.text_field :author_name, 
+            placeholder: "Ваше ім'я...", 
+            class: "form-input" %>
+        <small class="form-hint">Залишите порожнім, щоб використати ім'я поточного користувача</small>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="form-section">
+      <h2 class="section-title">✍️ Контент Статті</h2>
+
+      <div class="form-group">
+        <label class="form-label">Текст Статті *</label>
+        <%= form.text_area :content, 
+            class: "form-textarea form-lg",
+            rows: 15,
+            required: true %>
+        <small class="form-hint">Підтримується Markdown форматування</small>
+      </div>
+
+      <!-- Markdown Help -->
+      <div class="markdown-help">
+        <details>
+          <summary>💡 Довідка по Markdown</summary>
+          <div class="help-content">
+            <ul>
+              <li><code># Заголовок</code> → Заголовок</li>
+              <li><code>## Підзаголовок</code> → Підзаголовок</li>
+              <li><code>**жирний текст**</code> → <strong>жирний текст</strong></li>
+              <li><code>*курсив*</code> → <em>курсив</em></li>
+              <li><code>[посилання](https://...)</code> → Посилання</li>
+              <li><code>- пункт 1</code> → Список</li>
+              <li><code>`код`</code> → Inline код</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Media -->
+    <section class="form-section">
+      <h2 class="section-title">🖼️ Медіа</h2>
+
+      <div class="form-group">
+        <label class="form-label">URL Основного Зображення</label>
+        <%= form.text_field :featured_image_url, 
+            placeholder: "https://example.com/image.jpg", 
+            class: "form-input" %>
+        <small class="form-hint">Будь-яке публічне зображення з інтернету</small>
+      </div>
+
+      <% if @post.featured_image_url.present? %>
+        <div class="current-image-preview">
+          <p>Поточне зображення:</p>
+          <%= image_tag @post.featured_image_url, alt: @post.title, class: "preview-img" %>
+        </div>
+      <% end %>
+    </section>
+
+    <!-- Tags -->
+    <section class="form-section">
+      <h2 class="section-title">🏷️ Теги</h2>
+
+      <div class="form-group">
+        <label class="form-label">Теги</label>
+        <div class="tags-input-wrapper">
+          <input type="text" 
+                 id="tags-input" 
+                 placeholder="Введіть теги через кому: Ruby, Rails, Web..." 
+                 class="form-input tags-input">
+          <div class="tags-list" id="tags-list">
+            <% @post.tags.each do |tag| %>
+              <div class="tag-item">
+                <%= tag.name %>
+                <span class="tag-remove" onclick="this.parentElement.remove()">×</span>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        <%= form.hidden_field :tag_ids, value: "", id: "tag-ids" %>
+        <small class="form-hint">Введіть теги для кращої організації статей</small>
+      </div>
+    </section>
+
+    <!-- Publishing Options -->
+    <section class="form-section">
+      <h2 class="section-title">⚙️ Параметри Публікації</h2>
+
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <%= form.check_box :published %>
+          <span>Опублікувати</span>
+        </label>
+        <small class="form-hint">Якщо не позначено, стаття буде видима лише вам</small>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Дата Публікації</label>
+        <%= form.datetime_select :published_at, class: "form-input" %>
+      </div>
+
+      <!-- Metadata -->
+      <div class="metadata-section">
+        <h3>📊 Інформація</h3>
+        <p>Створено: <%= l(@post.created_at, format: :long) %></p>
+        <p>Останнє оновлення: <%= l(@post.updated_at, format: :long) %></p>
+        <p>Переглядів: <%= @post.view_count || 0 %></p>
+      </div>
+    </section>
+
+    <!-- Form Actions -->
+    <section class="form-actions">
+      <button type="submit" name="commit" class="btn btn-primary btn-lg">
+        ✅ Зберегти Зміни
+      </button>
+      <button type="button" class="btn btn-secondary btn-lg" onclick="history.back()">
+        ← Скасувати
+      </button>
+      <a href="<%= post_path(@post) %>" class="btn btn-info btn-lg">
+        👁️ Переглянути
+      </a>
+    </section>
+
+    <!-- Danger Zone -->
+    <section class="form-section danger-section">
+      <h2 class="section-title">⚠️ Небезпечна Зона</h2>
+      <div class="danger-content">
+        <h3>Видалити цю статтю</h3>
+        <p>Після видалення цю операцію неможливо скасувати. Будьте обережні!</p>
+        <%= link_to "Видалити статтю", post_path(@post), method: :delete, 
+            data: { confirm: "Ви впевнені? Це неможливо скасувати!" }, 
+            class: "btn btn-danger" %>
+      </div>
+    </section>
+
+    <!-- Form Info -->
+    <div class="form-info">
+      <h3>ℹ️ Інформація</h3>
+      <p>Всі зміни будуть збережені. Якщо статтю опубліковано, вона одразу оновиться на блозі.</p>
+    </div>
+  <% end %>
+</div>
+
+<style>
+  .post-form-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .form-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-header p {
+    color: var(--text-secondary, #8b949e);
+    font-size: 1.05rem;
+  }
+
+  .post-form {
+    background-color: var(--secondary-bg, #161b22);
+    border: 1px solid var(--border-color, #30363d);
+    border-radius: 12px;
+    padding: 2rem;
+  }
+
+  /* Alert */
+  .alert {
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .alert-danger {
+    background-color: rgba(248, 81, 73, 0.1);
+    border: 1px solid var(--danger-color, #f85149);
+    color: var(--danger-color, #f85149);
+  }
+
+  .alert h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .alert ul {
+    margin-left: 1.5rem;
+  }
+
+  .alert li {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Sections */
+  .form-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color, #30363d);
+  }
+
+  .form-section:last-of-type {
+    border-bottom: none;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary, #e6edf3);
+  }
+
+  /* Form Groups */
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary, #e6edf3);
+  }
+
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color, #30363d);
+    background-color: var(--tertiary-bg, #21262d);
+    color: var(--text-primary, #e6edf3);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    outline: none;
+    border-color: var(--accent-color, #58a6ff);
+    box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.1);
+  }
+
+  .form-lg {
+    min-height: 100px;
+  }
+
+  .form-textarea {
+    resize: vertical;
+  }
+
+  .form-hint {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary, #8b949e);
+    margin-top: 0.4rem;
+  }
+
+  /* Current Image Preview */
+  .current-image-preview {
+    padding: 1rem;
+    background-color: var(--tertiary-bg, #21262d);
+    border-radius: 6px;
+    margin-top: 1rem;
+  }
+
+  .current-image-preview p {
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+
+  .preview-img {
+    max-width: 100%;
+    height: auto;
+    max-height: 300px;
+    border-radius: 6px;
+  }
+
+  /* Markdown Help */
+  .markdown-help {
+    margin: 1rem 0;
+    padding: 1rem;
+    background-color: var(--quaternary-bg, #30363d);
+    border-radius: 6px;
+  }
+
+  .markdown-help summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--accent-color, #58a6ff);
+  }
+
+  .markdown-help details[open] summary {
+    color: var(--accent-hover, #79c0ff);
+  }
+
+  .help-content {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color, #30363d);
+  }
+
+  .help-content ul {
+    list-style: none;
+  }
+
+  .help-content li {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .help-content code {
+    background-color: var(--tertiary-bg, #21262d);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+  }
+
+  /* Tags Input */
+  .tags-input-wrapper {
+    position: relative;
+  }
+
+  .tags-input {
+    width: 100% !important;
+  }
+
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tag-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--accent-color, #58a6ff);
+    color: var(--primary-bg, #0d1117);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+  }
+
+  .tag-remove {
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  /* Checkboxes */
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .checkbox-label input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  /* Metadata */
+  .metadata-section {
+    padding: 1rem;
+    background-color: var(--tertiary-bg, #21262d);
+    border-radius: 6px;
+    margin-top: 1rem;
+  }
+
+  .metadata-section h3 {
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .metadata-section p {
+    font-size: 0.9rem;
+    color: var(--text-secondary, #8b949e);
+    margin-bottom: 0.4rem;
+  }
+
+  /* Danger Section */
+  .danger-section {
+    border-color: var(--danger-color, #f85149);
+    background-color: rgba(248, 81, 73, 0.05);
+  }
+
+  .danger-content {
+    padding: 1.5rem;
+    background-color: var(--tertiary-bg, #21262d);
+    border: 1px solid var(--danger-color, #f85149);
+    border-radius: 6px;
+  }
+
+  .danger-content h3 {
+    color: var(--danger-color, #f85149);
+    margin-bottom: 0.5rem;
+  }
+
+  .danger-content p {
+    color: var(--text-secondary, #8b949e);
+    margin-bottom: 1rem;
+  }
+
+  /* Form Actions */
+  .form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary {
+    background-color: var(--success-color, #3fb950);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: #2ea043;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(63, 185, 80, 0.3);
+  }
+
+  .btn-secondary {
+    background-color: var(--border-color, #30363d);
+    color: var(--text-primary, #e6edf3);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--quaternary-bg, #30363d);
+  }
+
+  .btn-info {
+    background-color: var(--accent-color, #58a6ff);
+    color: var(--primary-bg, #0d1117);
+  }
+
+  .btn-info:hover {
+    background-color: var(--accent-hover, #79c0ff);
+  }
+
+  .btn-danger {
+    background-color: var(--danger-color, #f85149);
+    color: white;
+    padding: 0.7rem 1.5rem;
+  }
+
+  .btn-danger:hover {
+    background-color: #da3633;
+  }
+
+  .btn-lg {
+    padding: 1rem 2.5rem;
+    font-size: 1.05rem;
+  }
+
+  /* Form Info */
+  .form-info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: rgba(88, 166, 255, 0.1);
+    border: 1px solid var(--border-color, #30363d);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color, #58a6ff);
+  }
+
+  .form-info h3 {
+    margin-bottom: 0.5rem;
+    color: var(--accent-color, #58a6ff);
+  }
+
+  .form-info p {
+    color: var(--text-secondary, #8b949e);
+    font-size: 0.95rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .post-form-container {
+      padding: 1rem;
+    }
+
+    .post-form {
+      padding: 1.5rem;
+    }
+
+    .form-actions {
+      flex-direction: column;
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  // Tag handling
+  const tagsInput = document.getElementById('tags-input');
+  const tagsList = document.getElementById('tags-list');
+  const tagIds = document.getElementById('tag-ids');
+
+  if (tagsInput) {
+    tagsInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        const tag = tagsInput.value.trim();
+        if (tag) {
+          addTag(tag);
+          tagsInput.value = '';
+        }
+      }
+    });
+  }
+
+  function addTag(tag) {
+    const tagItem = document.createElement('div');
+    tagItem.className = 'tag-item';
+    tagItem.innerHTML = `
+      ${tag}
+      <span class="tag-remove" onclick="this.parentElement.remove()">×</span>
+    `;
+    tagsList.appendChild(tagItem);
+    updateTagIds();
+  }
+
+  function updateTagIds() {
+    const tags = Array.from(document.querySelectorAll('.tag-item'))
+      .map(el => el.textContent.replace('×', '').trim());
+    tagIds.value = tags.join(',');
+  }
+</script>
