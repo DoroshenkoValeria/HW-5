@@ -1,0 +1,279 @@
+<%= render 'shared/header' %>
+
+<main class="blog-main">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Dark Tech Insights</h1>
+      <p class="hero-subtitle">探索最新的技術趨勢與開發方案</p>
+      <div class="hero-search">
+        <input type="text" class="search-input" placeholder="搜尋文章..." />
+        <button class="search-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Post -->
+  <section class="featured-section">
+    <div class="featured-post">
+      <div class="featured-image">
+        <div class="placeholder-img">
+          <span>Featured Article</span>
+        </div>
+      </div>
+      <div class="featured-content">
+        <div class="featured-meta">
+          <span class="featured-category">技術趨勢</span>
+          <span class="featured-date">2026年5月10日</span>
+        </div>
+        <h2 class="featured-title">AI 在 Web 開發中的革命：2026年展望</h2>
+        <p class="featured-description">
+          深入了解人工智慧如何改變了 Web 開發的過程，從代碼生成到自動測試。
+          本文探討了最新的 AI 工具、它們的應用場景以及對開發者的影響。
+        </p>
+        <div class="featured-footer">
+          <span class="read-time">6分鐘閱讀</span>
+          <a href="#" class="read-more">繼續閱讀 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="blog-container">
+    <!-- Recent Posts -->
+    <section class="recent-posts">
+      <div class="section-header">
+        <h2 class="section-title">最近文章</h2>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">全部</button>
+          <button class="filter-btn" data-filter="tech">技術</button>
+          <button class="filter-btn" data-filter="design">設計</button>
+          <button class="filter-btn" data-filter="business">商業</button>
+        </div>
+      </div>
+
+      <div class="posts-grid">
+        <!-- Post Card 1 -->
+        <article class="post-card">
+          <div class="post-image">
+            <div class="placeholder-img">Post 1</div>
+            <span class="post-category">Ruby on Rails</span>
+          </div>
+          <div class="post-content">
+            <h3 class="post-title">Rails 8.0 新功能介紹</h3>
+            <p class="post-excerpt">
+              探討 Rails 8.0 帶來的新功能，包括改進的 API 支持和更快的編譯速度。
+            </p>
+            <div class="post-meta">
+              <span class="post-author">作者：張三</span>
+              <span class="post-date">2026/05/08</span>
+            </div>
+            <div class="post-stats">
+              <span class="likes-count">❤️ 245</span>
+              <span class="comments-count">💬 32</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post Card 2 -->
+        <article class="post-card">
+          <div class="post-image">
+            <div class="placeholder-img">Post 2</div>
+            <span class="post-category">React</span>
+          </div>
+          <div class="post-content">
+            <h3 class="post-title">React Server Components 深度講解</h3>
+            <p class="post-excerpt">
+              瞭解 React Server Components 如何改變了現代前端開發的架構模式。
+            </p>
+            <div class="post-meta">
+              <span class="post-author">作者：李四</span>
+              <span class="post-date">2026/05/07</span>
+            </div>
+            <div class="post-stats">
+              <span class="likes-count">❤️ 512</span>
+              <span class="comments-count">💬 87</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post Card 3 -->
+        <article class="post-card">
+          <div class="post-image">
+            <div class="placeholder-img">Post 3</div>
+            <span class="post-category">設計系統</span>
+          </div>
+          <div class="post-content">
+            <h3 class="post-title">建立可擴展的設計系統</h3>
+            <p class="post-excerpt">
+              實踐經驗分享：如何從零開始建立一個適合團隊的設計系統。
+            </p>
+            <div class="post-meta">
+              <span class="post-author">作者：王五</span>
+              <span class="post-date">2026/05/05</span>
+            </div>
+            <div class="post-stats">
+              <span class="likes-count">❤️ 189</span>
+              <span class="comments-count">💬 24</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post Card 4 -->
+        <article class="post-card">
+          <div class="post-image">
+            <div class="placeholder-img">Post 4</div>
+            <span class="post-category">DevOps</span>
+          </div>
+          <div class="post-content">
+            <h3 class="post-title">Docker 最佳實踐指南</h3>
+            <p class="post-excerpt">
+              學習如何使用 Docker 構建高效的開發和部署工作流程。
+            </p>
+            <div class="post-meta">
+              <span class="post-author">作者：劉六</span>
+              <span class="post-date">2026/05/03</span>
+            </div>
+            <div class="post-stats">
+              <span class="likes-count">❤️ 356</span>
+              <span class="comments-count">💬 51</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post Card 5 -->
+        <article class="post-card">
+          <div class="post-image">
+            <div class="placeholder-img">Post 5</div>
+            <span class="post-category">性能優化</span>
+          </div>
+          <div class="post-content">
+            <h3 class="post-title">Web 性能優化終極指南</h3>
+            <p class="post-excerpt">
+              深入探討如何優化 Web 應用的加載速度和運行時性能。
+            </p>
+            <div class="post-meta">
+              <span class="post-author">作者：陳七</span>
+              <span class="post-date">2026/05/01</span>
+            </div>
+            <div class="post-stats">
+              <span class="likes-count">❤️ 623</span>
+              <span class="comments-count">💬 105</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Post Card 6 -->
+        <article class="post-card">
+          <div class="post-image">
+            <div class="placeholder-img">Post 6</div>
+            <span class="post-category">安全</span>
+          </div>
+          <div class="post-content">
+            <h3 class="post-title">Web 應用安全防護清單</h3>
+            <p class="post-excerpt">
+              保護你的 Web 應用免受常見的安全威脅：SQL 注入、XSS 等。
+            </p>
+            <div class="post-meta">
+              <span class="post-author">作者：楊八</span>
+              <span class="post-date">2026/04/29</span>
+            </div>
+            <div class="post-stats">
+              <span class="likes-count">❤️ 478</span>
+              <span class="comments-count">💬 68</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="load-more">
+        <button class="load-more-btn">載入更多文章</button>
+      </div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <!-- Categories Widget -->
+      <div class="widget categories-widget">
+        <h3 class="widget-title">分類</h3>
+        <ul class="categories-list">
+          <li><a href="#" class="category-link active">全部 <span class="count">(24)</span></a></li>
+          <li><a href="#" class="category-link">技術 <span class="count">(12)</span></a></li>
+          <li><a href="#" class="category-link">設計 <span class="count">(8)</span></a></li>
+          <li><a href="#" class="category-link">商業 <span class="count">(4)</span></a></li>
+        </ul>
+      </div>
+
+      <!-- Popular Posts Widget -->
+      <div class="widget popular-posts-widget">
+        <h3 class="widget-title">熱門文章</h3>
+        <ul class="popular-list">
+          <li>
+            <a href="#" class="popular-item">
+              <span class="rank">1</span>
+              <span class="title">AI 在 Web 開發中的革命</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="popular-item">
+              <span class="rank">2</span>
+              <span class="title">Web 性能優化終極指南</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="popular-item">
+              <span class="rank">3</span>
+              <span class="title">React Server Components 深度講解</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="popular-item">
+              <span class="rank">4</span>
+              <span class="title">Docker 最佳實踐指南</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="popular-item">
+              <span class="rank">5</span>
+              <span class="title">Web 應用安全防護清單</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Newsletter Widget -->
+      <div class="widget newsletter-widget">
+        <h3 class="widget-title">訂閱更新</h3>
+        <p class="widget-description">獲取最新文章直接送到您的收件箱</p>
+        <form class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="你的郵箱" required />
+          <button type="submit" class="newsletter-btn">訂閱</button>
+        </form>
+      </div>
+
+      <!-- Tags Widget -->
+      <div class="widget tags-widget">
+        <h3 class="widget-title">標籤</h3>
+        <div class="tags-cloud">
+          <a href="#" class="tag">Rails</a>
+          <a href="#" class="tag">React</a>
+          <a href="#" class="tag">JavaScript</a>
+          <a href="#" class="tag">Python</a>
+          <a href="#" class="tag">DevOps</a>
+          <a href="#" class="tag">性能</a>
+          <a href="#" class="tag">安全</a>
+          <a href="#" class="tag">設計</a>
+          <a href="#" class="tag">API</a>
+          <a href="#" class="tag">數據庫</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<%= render 'shared/footer' %>

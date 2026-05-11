@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dark Tech Blog - Найновіші технологічні тренди та розробка">
+    <meta name="keywords" content="Ruby on Rails, React, DevOps, Web Development">
+    
+    <title><%= @page_title || "Dark Tech Blog" %></title>
+    
+    <!-- Stylesheets -->
+    <%= stylesheet_link_tag 'blog', media: 'all' %>
+    <%= stylesheet_link_tag 'application', media: 'all' %>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='75'>🚀</text></svg>">
+    
+    <!-- Meta Tags for SEO -->
+    <meta property="og:title" content="<%= @page_title || 'Dark Tech Blog' %>">
+    <meta property="og:description" content="Найновіші технологічні статті та розробка">
+    <meta property="og:type" content="website">
+    
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+  </head>
+
+  <body>
+    <!-- Skip to main content link (accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <%= yield :header %>
+
+    <main id="main-content" class="blog-main">
+      <!-- Flash messages -->
+      <% if notice.present? %>
+        <div class="alert alert-notice">
+          <%= notice %>
+        </div>
+      <% end %>
+      
+      <% if alert.present? %>
+        <div class="alert alert-alert">
+          <%= alert %>
+        </div>
+      <% end %>
+
+      <!-- Page content -->
+      <%= yield %>
+    </main>
+
+    <%= yield :footer %>
+
+    <!-- JavaScript -->
+    <%= javascript_include_tag 'blog' %>
+    <%= javascript_include_tag 'application' %>
+    
+    <!-- Analytics (optional) -->
+    <% if Rails.env.production? %>
+      <!-- Google Analytics or other tracking code -->
+    <% end %>
+  </body>
+</html>

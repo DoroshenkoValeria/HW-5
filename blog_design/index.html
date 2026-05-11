@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dark Tech Blog - AI Generated Design">
+    <title>Dark Tech Blog - Home</title>
+    <style>
+        :root {
+          --primary-bg: #0d1117;
+          --secondary-bg: #161b22;
+          --tertiary-bg: #21262d;
+          --quaternary-bg: #30363d;
+          --text-primary: #e6edf3;
+          --text-secondary: #8b949e;
+          --accent-color: #58a6ff;
+          --accent-hover: #79c0ff;
+          --border-color: #30363d;
+          --success-color: #3fb950;
+          --danger-color: #f85149;
+          --warning-color: #d29922;
+          --transition: all 0.3s ease;
+          --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+          background-color: var(--primary-bg);
+          color: var(--text-primary);
+          line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+          background-color: var(--secondary-bg);
+          border-bottom: 1px solid var(--border-color);
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-container {
+          max-width: 1400px;
+          margin: 0 auto;
+          padding: 0 2rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          height: 70px;
+        }
+
+        .logo {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--accent-color);
+          text-decoration: none;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          transition: var(--transition);
+        }
+
+        .logo:hover {
+          color: var(--accent-hover);
+        }
+
+        .nav {
+          display: flex;
+          gap: 2rem;
+          list-style: none;
+        }
+
+        .nav-link {
+          color: var(--text-primary);
+          text-decoration: none;
+          font-weight: 500;
+          transition: var(--transition);
+          position: relative;
+        }
+
+        .nav-link::after {
+          content: '';
+          position: absolute;
+          bottom: -5px;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background-color: var(--accent-color);
+          transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+          width: 100%;
+        }
+
+        .nav-link:hover {
+          color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+          background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--tertiary-bg) 100%);
+          padding: 6rem 2rem;
+          text-align: center;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-content {
+          max-width: 900px;
+          margin: 0 auto;
+        }
+
+        .hero-title {
+          font-size: 3.5rem;
+          font-weight: 800;
+          margin-bottom: 1rem;
+          background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+
+        .hero-subtitle {
+          font-size: 1.3rem;
+          color: var(--text-secondary);
+          margin-bottom: 2rem;
+        }
+
+        /* Featured Post */
+        .featured-section {
+          max-width: 1400px;
+          margin: 4rem auto;
+          padding: 0 2rem;
+        }
+
+        .featured-post {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 3rem;
+          background-color: var(--secondary-bg);
+          border: 1px solid var(--border-color);
+          border-radius: 12px;
+          overflow: hidden;
+          transition: var(--transition);
+        }
+
+        .featured-post:hover {
+          border-color: var(--accent-color);
+        }
+
+        .featured-image {
+          height: 100%;
+          overflow: hidden;
+        }
+
+        .placeholder-img {
+          width: 100%;
+          height: 100%;
+          min-height: 300px;
+          background: linear-gradient(135deg, var(--tertiary-bg) 0%, var(--quaternary-bg) 100%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 1.2rem;
+          color: var(--text-secondary);
+        }
+
+        .featured-content {
+          padding: 3rem;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+
+        .featured-category {
+          display: inline-block;
+          background-color: var(--accent-color);
+          color: var(--primary-bg);
+          padding: 0.4rem 0.8rem;
+          border-radius: 20px;
+          font-size: 0.85rem;
+          font-weight: 600;
+          width: fit-content;
+        }
+
+        .featured-title {
+          font-size: 2.2rem;
+          font-weight: 700;
+          margin-bottom: 1rem;
+          line-height: 1.2;
+          margin-top: 1rem;
+        }
+
+        .featured-description {
+          color: var(--text-secondary);
+          margin-bottom: 1.5rem;
+          font-size: 1.05rem;
+          line-height: 1.6;
+        }
+
+        .featured-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
+        .read-more {
+          color: var(--accent-color);
+          text-decoration: none;
+          font-weight: 600;
+          transition: var(--transition);
+        }
+
+        .read-more:hover {
+          color: var(--accent-hover);
+        }
+
+        /* Posts Grid */
+        .blog-container {
+          max-width: 1400px;
+          margin: 0 auto;
+          padding: 0 2rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+          font-weight: 700;
+          margin-bottom: 2rem;
+        }
+
+        .posts-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 2rem;
+          margin-bottom: 3rem;
+        }
+
+        .post-card {
+          background-color: var(--secondary-bg);
+          border: 1px solid var(--border-color);
+          border-radius: 12px;
+          overflow: hidden;
+          transition: var(--transition);
+          display: flex;
+          flex-direction: column;
+        }
+
+        .post-card:hover {
+          border-color: var(--accent-color);
+          transform: translateY(-4px);
+          box-shadow: var(--shadow);
+        }
+
+        .post-image {
+          position: relative;
+          height: 200px;
+          overflow: hidden;
+        }
+
+        .post-category {
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          background-color: var(--accent-color);
+          color: var(--primary-bg);
+          padding: 0.3rem 0.7rem;
+          border-radius: 4px;
+          font-size: 0.75rem;
+          font-weight: 600;
+        }
+
+        .post-content {
+          padding: 1.5rem;
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+        }
+
+        .post-title {
+          font-size: 1.3rem;
+          font-weight: 700;
+          margin-bottom: 0.8rem;
+          transition: var(--transition);
+        }
+
+        .post-card:hover .post-title {
+          color: var(--accent-color);
+        }
+
+        .post-excerpt {
+          color: var(--text-secondary);
+          font-size: 0.95rem;
+          margin-bottom: 1rem;
+          flex: 1;
+        }
+
+        .post-meta {
+          font-size: 0.85rem;
+          color: var(--text-secondary);
+          margin-bottom: 1rem;
+          padding-bottom: 1rem;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        .post-stats {
+          display: flex;
+          gap: 1rem;
+          font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+          background-color: var(--secondary-bg);
+          border-top: 1px solid var(--border-color);
+          margin-top: 4rem;
+          padding: 3rem 2rem 1rem;
+        }
+
+        .footer-container {
+          max-width: 1400px;
+          margin: 0 auto;
+        }
+
+        .footer-content {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 2rem;
+          margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+          font-size: 1rem;
+          font-weight: 700;
+          margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+          list-style: none;
+        }
+
+        .footer-section a {
+          display: block;
+          color: var(--text-secondary);
+          text-decoration: none;
+          padding: 0.4rem 0;
+          transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+          color: var(--accent-color);
+        }
+
+        .footer-bottom {
+          border-top: 1px solid var(--border-color);
+          padding-top: 1.5rem;
+          text-align: center;
+          color: var(--text-secondary);
+          font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+          .featured-post {
+            grid-template-columns: 1fr;
+          }
+
+          .posts-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .footer-content {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (max-width: 768px) {
+          .hero-title {
+            font-size: 2.5rem;
+          }
+
+          .nav {
+            display: none;
+          }
+
+          .featured-title {
+            font-size: 1.5rem;
+          }
+
+          .footer-content {
+            grid-template-columns: 1fr;
+          }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="/" class="logo">
+                <span>🚀</span>
+                <span>Dark Tech</span>
+            </a>
+            <nav class="nav">
+                <a href="#" class="nav-link">Головна</a>
+                <a href="#" class="nav-link">Статті</a>
+                <a href="#" class="nav-link">Категорії</a>
+                <a href="#" class="nav-link">Про нас</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Dark Tech Insights</h1>
+            <p class="hero-subtitle">Найновіші технологічні статті та розробка</p>
+        </div>
+    </section>
+
+    <!-- Featured Post -->
+    <section class="featured-section">
+        <div class="featured-post">
+            <div class="featured-image">
+                <div class="placeholder-img">Featured Article</div>
+            </div>
+            <div class="featured-content">
+                <span class="featured-category">Технологія</span>
+                <h2 class="featured-title">AI в Web Розробці: 2026 Тренди</h2>
+                <p class="featured-description">
+                    Дізнайтесь, як штучний інтелект трансформує веб-розробку, від автоматизації кодування до розумного тестування.
+                </p>
+                <div class="featured-footer">
+                    <span>6 хвилин читання</span>
+                    <a href="#" class="read-more">Читати далі →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Posts -->
+    <section class="blog-container">
+        <h2 class="section-title">Останні Статті</h2>
+        <div class="posts-grid">
+            <!-- Post 1 -->
+            <article class="post-card">
+                <div class="post-image">
+                    <div class="placeholder-img">Post 1</div>
+                    <span class="post-category">Rails</span>
+                </div>
+                <div class="post-content">
+                    <h3 class="post-title">Rails 8.0 Новації</h3>
+                    <p class="post-excerpt">Досліджуємо нові можливості Rails 8.0 та як вони поліпшують розробку.</p>
+                    <div class="post-meta">
+                        <span>2026/05/08</span>
+                    </div>
+                    <div class="post-stats">
+                        <span>❤️ 245</span>
+                        <span>💬 32</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="post-card">
+                <div class="post-image">
+                    <div class="placeholder-img">Post 2</div>
+                    <span class="post-category">React</span>
+                </div>
+                <div class="post-content">
+                    <h3 class="post-title">React Server Components</h3>
+                    <p class="post-excerpt">Повний гайд по React Server Components та їх практичне застосування.</p>
+                    <div class="post-meta">
+                        <span>2026/05/07</span>
+                    </div>
+                    <div class="post-stats">
+                        <span>❤️ 512</span>
+                        <span>💬 87</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 3 -->
+            <article class="post-card">
+                <div class="post-image">
+                    <div class="placeholder-img">Post 3</div>
+                    <span class="post-category">Design</span>
+                </div>
+                <div class="post-content">
+                    <h3 class="post-title">Design System Guide</h3>
+                    <p class="post-excerpt">Як побудувати масштабовану систему дизайну для вашої команди.</p>
+                    <div class="post-meta">
+                        <span>2026/05/05</span>
+                    </div>
+                    <div class="post-stats">
+                        <span>❤️ 189</span>
+                        <span>💬 24</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Post 4 -->
+            <article class="post-card">
+                <div class="post-image">
+                    <div class="placeholder-img">Post 4</div>
+                    <span class="post-category">DevOps</span>
+                </div>
+                <div class="post-content">
+                    <h3 class="post-title">Docker Best Practices</h3>
+                    <p class="post-excerpt">Найкращі практики використання Docker у процесі розробки та деплою.</p>
+                    <div class="post-meta">
+                        <span>2026/05/03</span>
+                    </div>
+                    <div class="post-stats">
+                        <span>❤️ 356</span>
+                        <span>💬 51</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Про блог</h4>
+                    <ul>
+                        <li><a href="#">Про нас</a></li>
+                        <li><a href="#">Команда</a></li>
+                        <li><a href="#">Контакти</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Категорії</h4>
+                    <ul>
+                        <li><a href="#">Технологія</a></li>
+                        <li><a href="#">Дизайн</a></li>
+                        <li><a href="#">DevOps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ресурси</h4>
+                    <ul>
+                        <li><a href="#">Посібники</a></li>
+                        <li><a href="#">Інструменти</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Компанія</h4>
+                    <ul>
+                        <li><a href="#">Блог</a></li>
+                        <li><a href="#">Приватність</a></li>
+                        <li><a href="#">Умови</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Dark Tech Blog. Всі права захищені. Зроблено з ❤️</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
